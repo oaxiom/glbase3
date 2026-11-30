@@ -252,14 +252,14 @@ class flat_heat:
 
     def pileup_heatmap(self,
         genelist=None,
-        filename=None,
-        window_size:int=None,
-        average=True,
-        respect_strand=True,
-        norm_by_read_count=True,
+        filename:str = None,
+        window_size:int = None,
+        average:bool = True,
+        respect_strand:bool = True,
+        norm_by_read_count:bool = True,
         colour_map = cm.BrBG,
         bracket = None,
-        log:int | bool = None,
+        log:int | None = None,
         **kargs):
         """
         **Purpose**
@@ -350,7 +350,7 @@ class flat_heat:
                     __already_warned.append(i['loc'].chrom)
                 continue
 
-            left = i['loc'].left // 10 # I only use pointified.
+            left = ((i['loc'].left + i['loc'].right) >> 1 ) // 10 # I only use pointified. 10 is the magic number
             rite = left + half_loc
             left -= half_loc
 
@@ -358,8 +358,8 @@ class flat_heat:
             a = self.mats[f"chr{i['loc'].chrom}"][left:rite, 0:self.ybins]
 
             if respect_strand:
-                # positive strand is always correct, so I leave as is.
-                # For the reverse strand all I have to do is flip the array.
+                # positive strand is correct, so I leave as is.
+                # For the reverse strand I flip the array.
                 if i["strand"] in negative_strand_labels:
                     a = numpy.flip(a, axis=0)# flip x-axis
 
