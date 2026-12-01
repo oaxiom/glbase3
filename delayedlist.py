@@ -201,7 +201,7 @@ class delayedlist(genelist):
 
                 # I do quoting = NONE now, so I need to manually deal with containing quotes.
                 for k in d: # d must be valid to get here
-                    if isinstance(d[k], str): # only for strings
+                    if d[k] and isinstance(d[k], str): # only for strings
                         if d[k][0] == "'" and d[k][-1] == "'":
                             d[k] = d[k].strip("'")
                         if d[k][0] == '"' and d[k][-1] == '"':
