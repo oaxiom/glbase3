@@ -2308,7 +2308,7 @@ class draw:
 
         return self.savefigure(fig, filename)
 
-    def bar_chart(self, filename=None, genelist=None, data=None, cols=None, **kargs):
+    def bar_chart(self, filename:str = None, genelist=None, data=None, cols=None, **kargs):
         """
         **Purpose**
             draw a bar chart with error bars and interpret and package the data coming from a genelist-like object
