@@ -6,7 +6,7 @@ Format container, with docs!
 
 import copy
 
-class fc():
+class Fc():
     def __init__(self, name, format, description):
         self.data = format
         self.name = name

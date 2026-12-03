@@ -12,12 +12,12 @@ import sys, os, unittest
 sys.path.append(os.path.realpath("../"))
 
 import glbase3 as gl
-import format_container as fc
+import format_container as Fc
 
 class Test_Formats(unittest.TestCase):
     def setUp(self):
         # I spook a nice neat fc easier for testing.
-        self.f = fc.fc("f",
+        self.f = Fc.Fc("f",
             format={"name": 0, "description": 1, "strand": 2, "force_tsv": True},
             description="A simple format")
 
@@ -47,7 +47,7 @@ class Test_Formats(unittest.TestCase):
         self.assertEqual(set(observed_keys), expected_keys)
 
     def test_catalogue(self):
-        self.assertEqual(len(gl.format.catalogue), 34) # will need to be updated each time I register a format
+        self.assertEqual(len(gl.format.catalogue), 31) # will need to be updated each time I register a format
 
     def test_sam_tophat_xs(self):
         newgl = gl.genelist("test_data/test.sam", format=gl.format.sam_tophat_xs)

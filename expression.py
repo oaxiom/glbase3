@@ -43,7 +43,7 @@ class expression(base_expression):
                  gzip: bool = False,
                  cond_names: list = None,
                  **kargs: Any
-                 ) -> None:
+                 ):
         """
         **Purpose**
             The base container for expression data.
@@ -115,12 +115,6 @@ class expression(base_expression):
             base_expression.__init__(self, filename=filename, expn=expn, format=format, gzip=gzip, **kargs)
         else:
             raise AssertionError('Not supported call format for expression() I was expecting at least one of loadable_list of filename')
-
-            self.filename = filename
-            self._conditions = [] # Provide a dummy conditions temporarily
-            self.name = "None"
-            self.numpy_array_all_data = None
-            self.linearData: list = []
 
     def __repr__(self):
         return "glbase.expression"

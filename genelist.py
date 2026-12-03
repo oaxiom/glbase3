@@ -30,7 +30,7 @@ from .location import location
 from .progress import progressbar
 
 
-class Genelist(_base_genelist): # gets a special uppercase for some dodgy code in map() I don't dare refactor.
+class Genelist(_base_genelist):
     """
     **Purpose**
         This is a class container for any arrangement of heterogenous data.
@@ -4603,4 +4603,5 @@ class Genelist(_base_genelist): # gets a special uppercase for some dodgy code i
         config.log.info(f'plotMA: Saved {real_filename}')
         return upgl, dngl, real_filename
 
+# TODO: Remove this: Move to Uppercase class names
 genelist = Genelist # Hack alert! Basically used only in map() for some dodgy old code I do not want to refactor.
