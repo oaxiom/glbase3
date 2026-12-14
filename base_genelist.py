@@ -318,7 +318,7 @@ class _base_genelist:
 
         with open(filename, "wb") as oh:
             pickle.dump(self, oh, -1)
-        config.log.info(f"Saved binary version: '{filename}'")
+        config.log.info(f"Saved binary version: '{filename}' containing {len(self)} items")
 
     def from_pandas(self, pandas_data_frame):
         """
