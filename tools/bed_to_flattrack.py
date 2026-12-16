@@ -79,11 +79,11 @@ def is_pe_inner_loop_subnuc(f1, f2, f3, chr_sizes, infilename, gzip, tot_tag_cou
                 r = int(line[2])
                 d = r - l
 
-                if d < 50: # Remove excessively small tags
+                if d < 120: # Remove excessively small tags
                     pass
-                elif d <= 143:
+                elif d <= 180:
                     for bp in range(l, r): this_chrom_subN1[bp] += 1
-                elif d <= 286:
+                elif d <= 300:
                     for bp in range(l, r): this_chrom_oneN2[bp] += 1
                 else:
                     for bp in range(l, r): this_chrom_multN3[bp] += 1
