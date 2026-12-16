@@ -31,7 +31,7 @@ class location:
             self.left  = int(left)
             self.right = int(right)
 
-    def __eq__(self, other:str | location):
+    def __eq__(self, other:str):
         if other:
             if isinstance(other, str):
                 return str(self) == str(other.replace(",", "")) # use string comparison.
