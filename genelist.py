@@ -1501,7 +1501,6 @@ class Genelist(_base_genelist):
 
     def map(self,
             genelist=None,
-            peaklist=None,
             genome=None,
             key:str = None,
             greedy:bool = True,
@@ -1583,25 +1582,19 @@ class Genelist(_base_genelist):
             right hand side of the function.
 
         """
-        valid_args = ("genelist", "peaklist", "key",
-            "image_filename", "title", "venn_proportional", "greedy")
-        for k in kargs:
-            if not k in valid_args:
-                raise ArgumentError(self.map, k)
-
         assert logic in ("and", "notright"), "logic '%s' not supported" % logic
 
         if repr(genelist) == "glbase.delayedlist": # delayedlists will fail an assertion
             gene_list = genelist
         else:
-            assert genome or genelist or peaklist, "map: No valid genelist specified"
+            assert genome or genelist, "map: No valid genelist specified"
 
         if genelist:
             gene_list = genelist
-        if peaklist:
-            gene_list = peaklist
-        if genome:
+        elif genome:
             gene_list = genome
+        else:
+            raise NotImplementedError("No genelist or genome specified")
 
         __warning_assymetric_errs = False
 
@@ -4189,10 +4182,10 @@ class Genelist(_base_genelist):
         filename:str,
         q_val_key:str,
         fc_val_key:str,
-        log_q_values = False,
-        q_threshold = 2, # In log10
-        log_fc_values = False,
-        fc_threshold = 1, # In log2;
+        log_q_values:bool = False,
+        q_threshold:float = 2.0, # In log10
+        log_fc_values:bool = False,
+        fc_threshold:float = 1.0, # In log2;
         highlights = None,
         highlight_key = None,
         highlight_override:bool = False,

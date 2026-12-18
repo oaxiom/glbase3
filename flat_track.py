@@ -201,20 +201,14 @@ class flat_track():
         """
         return self.hdf5_handle.attrs['num_reads']
 
-    def get(self, loc, c=None, left=None, rite=None, strand="+", mask_zero=False, **kargs):
+    def get(self, loc=None, c:str=None, left:int=None, rite:int=None):
         """
         **Purpose**
             get the data between location 'loc'
 
         **Arguments**
-            loc (Required)
-                a valid location or string location.
-
-            strand (Optional, default = "+")
-                strand, but only valid for stranded tracks
-
-            mask_zero (Optional, default=False)
-                return a masked numpy array with zeros masked out.
+            loc or c, left, right (Required)
+                a valid location, string location, or values loaded into c, left, right args
 
         **Returns**
             an 'array('i', [0, 1, 2 ... n])' contiginous array
@@ -232,19 +226,7 @@ class flat_track():
         if 'chr' not in c:
             c = f'chr{c}'
 
-        ret_array = self.mats[c][left:rite]
-
-        if mask_zero:
-            mask = []
-            for dd in ret_array:
-                if int(dd*10000000) == 0: # delete if 10 sig figs close to 0
-                    mask.append(1)
-                else:
-                    mask.append(0)
-            # This may produce a warning, but apparently I can safely ignore it
-            ret_array = numpy.ma.masked_array(ret_array, mask=mask)
-
-        return ret_array
+        return self.mats[c][left:rite]
 
     def get_array_chromosome(self, chrom=None, **kargs): # kargs for compat with trk
         """
