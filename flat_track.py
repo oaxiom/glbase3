@@ -186,7 +186,7 @@ class flat_track():
         **Purpose**
             Get the total number of reads in this library,
             generally for normalization purposes. Number of tags must be set at creation time,
-            not always avaialble for all flats
+            not always available for all flats
         """
         assert not self.readonly, 'Trying to set_total_num_reads, but read only'
         self.hdf5_handle.attrs['num_reads'] = num_reads

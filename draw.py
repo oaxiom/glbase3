@@ -2595,14 +2595,14 @@ class draw:
         return self.savefigure(fig, filename)
 
     def violinplot(self,
-        data,
-        filename:str,
-        violin=True,
-        order=None,
-        mean=False,
-        median=True,
-        colors=None,
-        **kargs):
+                   data:dict[str, str],
+                   filename:str,
+                   order=None,
+                   mean:bool=False,
+                   median:bool=True,
+                   colors=None,
+                   extrema:bool = True,
+                   **kargs):
         '''
         Uses the matplotlib implementation;
 
@@ -2618,10 +2618,11 @@ class draw:
         r = ax.violinplot(
             [data[k] for k in order],
             pos,
-            points=50,
-            widths=0.5,
+            points=200,
+            widths=0.8,
             showmeans=mean,
             showmedians=median,
+            showextrema=extrema,
             )
 
         for vidx, viol in enumerate(r['bodies']):
